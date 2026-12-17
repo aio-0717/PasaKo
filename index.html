@@ -763,6 +763,15 @@ details.more.adv{border-top:0;margin:0;padding:0}details.adv>summary{padding:0}
 :root[data-motion="off"] .farm *{animation:none!important}
 :root[data-manim="off"] .farm *{animation:none!important}
 @media (max-width:560px){.farm{min-height:250px}}
+
+/* mascot reacts to scrolling and actions */
+#buddy .bd-sprite{rotate:var(--lean,0deg);transform-origin:50% 92%;transition:translate .55s cubic-bezier(.3,1.7,.5,1),rotate .35s cubic-bezier(.3,1.7,.5,1)}
+#buddy .kiko{transform-origin:50% 100%}
+#buddy.scr .kiko{animation:bdStep .4s ease-in-out infinite}
+#buddy .kiko.hop{animation:bdHopOnce .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes bdStep{0%,100%{translate:0 0;scale:1 1}50%{translate:0 -6px;scale:.97 1.05}}
+@keyframes bdHopOnce{0%{translate:0 0;scale:1.06 .92}35%{translate:0 -14px;scale:.95 1.08}70%{translate:0 0;scale:1.05 .94}100%{translate:0 0;scale:1 1}}
+#buddy[data-anim="reduced"] .bd-sprite,#buddy[data-anim="off"] .bd-sprite{rotate:none}
 </style>
 
 <div class="wrap">
@@ -2087,7 +2096,7 @@ const BEV={en:{ach:'Achievement unlocked!',lesson:'Lesson complete. Nice one!',p
 // section -> [entry expression, held prop, sticky]
 const BSEC={dashboard:['happy','',0],learn:['think','book',0],library:['curious','clip',0],practice:['happy','pencil',0],exam:['calm','clip pencil',1],progress:['proud','',0],achievements:['cheer','',0],bank:['think','clip',0],settings:['idle','',0]};
 const Buddy=(function(){
-  let el,ron,spr,bub,svg,ready=false,base='idle',running=false,lastSec=null,flashTok=0,lastBub=0,lastAct='',lastAct2='',lastMsg=-1,lastSfx=0,lastPtr=-9999,lastXp=0,scrollAcc=0,lastWave=0,lastY=0,raf=0,pRaf=0,popPending=true;
+  let el,ron,spr,bub,svg,ready=false,base='idle',running=false,lastSec=null,flashTok=0,lastBub=0,lastAct='',lastAct2='',lastMsg=-1,lastSfx=0,lastPtr=-9999,lastXp=0,scrollAcc=0,lastWave=0,lastY=0,raf=0,pRaf=0,popPending=true,travel=0,lastHop=0,lastAct3=0;
   const T={},inVis=new Set(),greeted={};let io=null,taps=[];
   const rnd=(a,b)=>a+Math.random()*(b-a);
   const lang=()=>S.settings.mLang==='fil'?'fil':'en';
@@ -2108,7 +2117,7 @@ const Buddy=(function(){
     document.body.appendChild(el);
     ron=el.querySelector('.bd-ron');spr=el.querySelector('.bd-sprite');bub=el.querySelector('.bd-bubble');svg=el.querySelector('.kiko');svg.classList.add('dir');
     ron.addEventListener('click',onTap);
-    addEventListener('scroll',onScroll,{passive:true});
+    addEventListener('scroll',onScroll,{passive:true});document.addEventListener('click',onAct,true);
     addEventListener('pointermove',onPtr,{passive:true});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stopDir();else if(!away())startDir();});
     if('IntersectionObserver' in window)io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)inVis.add(e.target);else inVis.delete(e.target);});refresh();},{threshold:.35});
@@ -2144,12 +2153,28 @@ const Buddy=(function(){
   }
   function stopDir(){running=false;['bl','lk','lk2','tl','ex'].forEach(k=>clearTimeout(T[k]));if(svg){svg.classList.remove('blink','tilt-l','tilt-r','wink');}if(el)el.style.setProperty('--sway','0deg');}
   // ---- scroll + pointer ----
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  function pulse(cls,ms){if(!svg)return;svg.classList.remove(cls);void svg.getBoundingClientRect();svg.classList.add(cls);clearTimeout(T['p'+cls]);T['p'+cls]=setTimeout(()=>svg&&svg.classList.remove(cls),ms);}
   function onScroll(){
     if(away()||anim()!=='full'||raf)return;
-    raf=requestAnimationFrame(()=>{raf=0;const y=scrollY,dy=y-lastY;lastY=y;if(Math.abs(dy)<2)return;
-      const k=Math.max(-1,Math.min(1,dy/45));el.style.setProperty('--sy',(k*10).toFixed(1)+'px');setLook(0,k*3);
-      scrollAcc+=Math.abs(dy);clearTimeout(T.sc);T.sc=setTimeout(()=>{el.style.setProperty('--sy','0px');setLook(0,0);},170);
+    raf=requestAnimationFrame(()=>{raf=0;if(away())return;const y=scrollY,dy=y-lastY;lastY=y;if(Math.abs(dy)<1)return;
+      const k=clamp(dy/40,-1,1);el.style.setProperty('--sy',(k*14).toFixed(1)+'px');el.style.setProperty('--lean',(k*7).toFixed(1)+'deg');el.classList.add('scr');setLook(0,k*3);
+      scrollAcc+=Math.abs(dy);travel+=Math.abs(dy);
+      if(travel>650&&Date.now()-lastHop>1400){travel=0;lastHop=Date.now();pulse('hop',520);}
+      clearTimeout(T.sc);T.sc=setTimeout(()=>{if(!el)return;el.style.setProperty('--sy','0px');el.style.setProperty('--lean','0deg');el.classList.remove('scr');setLook(0,0);},220);
       if(scrollAcc>innerHeight*5&&Date.now()-lastWave>45000&&base==='idle'){scrollAcc=0;lastWave=Date.now();flash('happy',1500);}});
+  }
+  // ---- react to what the user does (clicks, taps, toggles) ----
+  function onAct(e){
+    if(away()||anim()==='off'||!ron||ron.contains(e.target))return;
+    const t=e.target.closest&&e.target.closest('button,a,[data-act],summary,label,input,select,.card');if(!t)return;
+    const n=Date.now();if(n-lastAct3<350)return;lastAct3=n;
+    const r=ron.getBoundingClientRect(),dx=clamp((e.clientX-(r.left+r.width/2))/300,-1,1),dy=clamp((e.clientY-(r.top+r.height*.4))/300,-1,1);
+    setLook(dx*3,dy*2.4);clearTimeout(T.al);T.al=setTimeout(()=>setLook(0,0),1000);
+    if(anim()!=='full')return;
+    el.style.setProperty('--lean',(dx*5).toFixed(1)+'deg');clearTimeout(T.ln);T.ln=setTimeout(()=>el&&el.style.setProperty('--lean','0deg'),520);
+    pulse('hop',520);
+    if(base==='idle'&&!bub.classList.contains('show')&&t.matches('.btn:not(.sec):not(.ghost)')&&Math.random()<.35)flash('happy',1000);
   }
   function onPtr(e){
     if(away()||anim()!=='full'||e.pointerType==='touch'||pRaf)return;
