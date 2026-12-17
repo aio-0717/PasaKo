@@ -717,6 +717,52 @@ details.more.adv{border-top:0;margin:0;padding:0}details.adv>summary{padding:0}
 .dnote{margin:16px 2px 0}
 @media (prefers-reduced-motion:reduce){.dring .rf{transition:none}}
 :root[data-motion="off"] .dring .rf{transition:none}
+
+/* ===== Dashboard farm scene ===== */
+.farm{--sky1:#58b7ff;--sky2:#dff3ff;--mtn:#9cc4ea;--h2:#74c36d;--h1:#52ab5b;--gnd:#3f9450;--cl:#fff;--clo:.95;--tr:#8a5a34;--fr:#2f9a52;--hut:#b9854f;--roof:#d6b25e;--fence:#e8d3a8;--bird:#35507a;--terr:rgba(255,255,255,.28)
+  ;position:relative;isolation:isolate;overflow:hidden;border-radius:20px;min-height:286px;padding:14px 10px 6px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:linear-gradient(var(--sky1),var(--sky2));box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),0 6px 18px rgba(8,20,70,.28)}
+.farm[data-tod=morning]{--sky1:#ffb98a;--sky2:#ffe9c4;--mtn:#c9a7c6;--h2:#8fc86a;--h1:#6cb55a;--gnd:#58a24c}
+.farm[data-tod=dusk]{--sky1:#5b4a9e;--sky2:#ff9d6e;--mtn:#7e68a8;--h2:#5f9660;--h1:#427d52;--gnd:#366c47;--cl:#ffd2b8;--bird:#2b2350}
+.farm[data-tod=night]{--sky1:#0d1838;--sky2:#2a4380;--mtn:#2c4a78;--h2:#2e6a52;--h1:#245a44;--gnd:#1c4636;--cl:#5f78b0;--clo:.55;--tr:#5a3d28;--fr:#1f6a45;--hut:#6d4d32;--roof:#8a7640;--fence:#8d7d62;--bird:#9db4e8;--terr:rgba(255,255,255,.12)}
+.farm-svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.farm .coach{position:relative;z-index:1;margin-bottom:6px}
+.farm .coach .kiko-wrap{filter:drop-shadow(0 8px 6px rgba(10,40,20,.35))}
+.farm .mtn{fill:var(--mtn)}.farm .hill2{fill:var(--h2)}.farm .hill1{fill:var(--h1)}.farm .gnd{fill:var(--gnd)}
+.farm .terr path{fill:none;stroke:var(--terr);stroke-width:2;stroke-linecap:round;animation:farmShim 4.5s ease-in-out infinite}.farm .terr path:nth-child(2){animation-delay:1.2s}.farm .terr path:nth-child(3){animation-delay:2.4s}
+.farm .cl ellipse{fill:var(--cl);opacity:var(--clo)}
+.farm .c1{animation:farmDrift 70s linear -22s infinite}.farm .c2{animation:farmDrift 95s linear -60s infinite}.farm .c3{animation:farmDrift 120s linear -90s infinite}
+.farm .sun .orb{fill:#ffd84d}.farm .sun .glow{fill:#fff3b0;opacity:.45;animation:farmGlow 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.farm[data-tod=dusk] .sun .orb{fill:#ffb15c}.farm[data-tod=dusk] .sun .glow{fill:#ff9d6e}
+.farm .moon .orb{fill:#fff6d6}.farm .moon .bite{fill:var(--sky1);opacity:.0}
+.farm .moon,.farm .stars,.farm .ff{display:none}.farm[data-tod=night] .sun{display:none}.farm[data-tod=night] .moon,.farm[data-tod=night] .stars,.farm[data-tod=night] .ff{display:inline}
+.farm .star{fill:#fff;animation:farmTw 2.8s ease-in-out infinite}
+.farm .ff circle{fill:#ffee7a;animation:farmFf 3.4s ease-in-out infinite;filter:drop-shadow(0 0 3px #ffee7a)}
+.farm .hut .st{fill:#6b4a2b}.farm .hut .flr{fill:var(--hut)}.farm .hut .wall{fill:var(--hut)}.farm .hut .roof{fill:var(--roof)}.farm .hut .thatch{fill:none;stroke:rgba(0,0,0,.18);stroke-width:1.4;stroke-linecap:round}
+.farm .hut .win{fill:#5b3a20}.farm[data-tod=night] .hut .win,.farm[data-tod=dusk] .hut .win{fill:#ffd36b;filter:drop-shadow(0 0 4px #ffd36b)}
+.farm .palm .trk{fill:none;stroke:var(--tr);stroke-width:5;stroke-linecap:round}.farm .palm .fr{fill:var(--fr);transform-box:fill-box;transform-origin:50% 100%;animation:farmSway 5s ease-in-out infinite}.farm .palm .fr circle{fill:#6b4a2b}
+.farm .palm{transform-box:fill-box;transform-origin:50% 100%;animation:farmSway2 6s ease-in-out infinite}
+.farm .fence rect{fill:var(--fence)}
+.farm .tuft path{fill:var(--h2);transform-box:fill-box;transform-origin:50% 100%;animation:farmSway 3.2s ease-in-out infinite}.farm .tf2 path{animation-delay:-.8s}.farm .tf3 path{animation-delay:-1.6s}.farm .tf4 path{animation-delay:-2.2s}
+.farm .bird path{fill:none;stroke:var(--bird);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.farm[data-tod=night] .bird{display:none}
+.farm .b1{animation:farmFly 26s linear -4s infinite}.farm .b2{animation:farmFly 34s linear -18s infinite}.farm .b3{animation:farmFly 30s linear -26s infinite}
+.farm .b1 path{animation:farmFlap .7s ease-in-out infinite}.farm .b2 path{animation:farmFlap .8s ease-in-out -.3s infinite}.farm .b3 path{animation:farmFlap .75s ease-in-out -.5s infinite}
+.farm .bird{transform-box:fill-box}
+.farm .b1{translate:0 96px}.farm .b2{translate:0 130px}.farm .b3{translate:0 74px}
+@keyframes farmDrift{from{transform:translateX(-130px)}to{transform:translateX(480px)}}
+@keyframes farmFly{from{transform:translateX(-30px)}to{transform:translateX(440px)}}
+@keyframes farmFlap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.55)}}
+@keyframes farmSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes farmSway2{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@keyframes farmShim{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes farmGlow{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.18);opacity:.6}}
+@keyframes farmTw{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes farmFf{0%,100%{opacity:0;transform:translate(0,0)}30%{opacity:1}60%{opacity:.9;transform:translate(6px,-8px)}}
+.farm.off *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.farm *{animation:none!important}}
+:root[data-motion="off"] .farm *{animation:none!important}
+:root[data-manim="off"] .farm *{animation:none!important}
+@media (max-width:560px){.farm{min-height:250px}}
 </style>
 
 <div class="wrap">
@@ -1367,10 +1413,36 @@ function render(){
   {const h=m.querySelector(':scope > h1');if(h&&ICO[view]&&view!=='dashboard'){h.classList.add('ph');h.insertAdjacentHTML('afterbegin','<span class="phi" aria-hidden="true"><svg viewBox="0 0 24 24">'+ICO[view]+'</svg></span>');}}
   m.classList.remove('enter');if(ENTER){ENTER=false;void m.offsetWidth;m.classList.add('enter');countUps();setTimeout(()=>m.classList.remove('enter'),900);}
   if(view==='exam'&&EX&&!RES)startTimer();
-  maybeCelebrate();Buddy.sync();
+  maybeCelebrate();farmWatch();Buddy.sync();
 }
 
 /* ---------- dashboard ---------- */
+
+/* ---------- dashboard farm scene (decorative, pure SVG + CSS) ---------- */
+function tod(){const h=new Date().getHours();return h>=5&&h<9?'morning':h>=9&&h<17?'day':h>=17&&h<19?'dusk':'night';}
+const FARM='<svg class="farm-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">'
++'<g class="stars">'+[[40,30],[90,58],[140,22],[200,48],[250,26],[300,60],[355,34],[375,78],[20,84],[170,76]].map((p,i)=>'<circle class="star" style="animation-delay:'+(i*.37)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="1.6"/>').join('')+'</g>'
++'<g class="sun"><circle class="glow" cx="330" cy="92" r="40"/><circle class="orb" cx="330" cy="92" r="22"/></g>'
++'<g class="moon"><circle class="orb" cx="330" cy="90" r="19"/><circle class="bite" cx="338" cy="85" r="16"/></g>'
++'<g class="cl c1"><ellipse cx="60" cy="70" rx="30" ry="10"/><ellipse cx="82" cy="62" rx="20" ry="11"/><ellipse cx="40" cy="64" rx="16" ry="8"/></g>'
++'<g class="cl c2"><ellipse cx="60" cy="112" rx="24" ry="8"/><ellipse cx="78" cy="106" rx="15" ry="9"/></g>'
++'<g class="cl c3"><ellipse cx="60" cy="40" rx="20" ry="7"/><ellipse cx="74" cy="35" rx="12" ry="7"/></g>'
++'<path class="mtn" d="M0 200L48 158L82 182L132 142L160 150L184 138L214 150L246 176L290 150L336 184L372 162L400 180V230H0Z"/>'
++'<path class="hill2" d="M0 218Q84 182 172 208T400 198V300H0Z"/>'
++'<g class="terr"><path d="M20 226Q100 204 180 224"/><path d="M60 238Q130 220 210 236"/><path d="M230 220Q310 204 390 218"/></g>'
++'<g class="hut"><rect class="st" x="306" y="196" width="3" height="20"/><rect class="st" x="332" y="196" width="3" height="20"/><rect class="st" x="318" y="198" width="3" height="18"/><rect class="flr" x="300" y="190" width="42" height="7" rx="1.5"/><rect class="wall" x="304" y="170" width="34" height="21"/><rect class="win" x="316" y="176" width="10" height="9" rx="1.5"/><path class="roof" d="M294 172L321 144L348 172Z"/><path class="thatch" d="M302 168L321 150L340 168M308 163L321 153"/></g>'
++'<g class="palm"><path class="trk" d="M66 218Q72 192 64 160"/><g class="fr"><path d="M64 160Q44 150 28 160Q46 152 64 160Z"/><path d="M64 160Q50 142 34 140Q52 142 64 160Z"/><path d="M64 160Q64 140 62 128Q70 142 64 160Z"/><path d="M64 160Q80 142 96 142Q80 146 64 160Z"/><path d="M64 160Q84 152 100 162Q82 156 64 160Z"/><circle cx="62" cy="164" r="3"/><circle cx="68" cy="165" r="3"/></g></g>'
++'<path class="hill1" d="M0 248Q100 220 210 244T400 232V300H0Z"/>'
++'<rect class="gnd" x="0" y="262" width="400" height="40"/>'
++'<g class="fence"><rect x="14" y="238" width="4" height="26"/><rect x="48" y="240" width="4" height="24"/><rect x="82" y="242" width="4" height="22"/><rect x="12" y="244" width="76" height="3"/><rect x="12" y="254" width="76" height="3"/></g>'
++'<g class="tuft tf1"><path d="M30 266l-3-12 5 9 2-11 3 11 4-9-2 12z"/></g><g class="tuft tf2"><path d="M350 270l-3-12 5 9 2-11 3 11 4-9-2 12z"/></g><g class="tuft tf3"><path d="M246 272l-3-11 5 8 2-10 3 10 4-8-2 11z"/></g><g class="tuft tf4"><path d="M120 272l-3-11 5 8 2-10 3 10 4-8-2 11z"/></g>'
++'<g class="bird b1"><path d="M0 0q4-5 8 0q4-5 8 0"/></g><g class="bird b2"><path d="M0 0q3-4 6 0q3-4 6 0"/></g><g class="bird b3"><path d="M0 0q3-4 6 0q3-4 6 0"/></g>'
++'<g class="ff">'+[[150,214],[190,230],[240,206],[280,236],[110,228],[330,244]].map((p,i)=>'<circle style="animation-delay:'+(i*.6)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="1.8"/>').join('')+'</g>'
++'</svg>';
+let FARM_IO=null;
+function farmWatch(){const f=document.querySelector('#main .farm');if(FARM_IO){FARM_IO.disconnect();FARM_IO=null;}if(!f)return;
+  if(!('IntersectionObserver' in window))return;FARM_IO=new IntersectionObserver(es=>es.forEach(e=>f.classList.toggle('off',!e.isIntersecting)),{threshold:0});FARM_IO.observe(f);}
+document.addEventListener('visibilitychange',()=>{const f=document.querySelector('#main .farm');if(f)f.classList.toggle('off',document.hidden);});
 function rDash(){
   const lv=levelInfo(S.xp),all=stats(S.attempts),bs=bySubject(),subs=SUBJ_BY_LEVEL[S.level];
   const avgExam=S.exams.length?Math.round(S.exams.reduce((a,e)=>a+e.pct,0)/S.exams.length):null;
@@ -1386,7 +1458,7 @@ function rDash(){
   const statusLine=tc>=gl?'Daily goal done. Anything extra is bonus.':(S.lastDay===today()&&es?es+'-day streak going. '+(gl-tc)+' more to hit today\'s goal.':(es?'Study today to keep your '+es+'-day streak alive.':'Answer '+(gl-tc)+' questions today to start a streak.'));
   const hr=new Date().getHours(),greet=hr<12?'Magandang umaga!':hr<18?'Magandang hapon!':'Magandang gabi!';
   const stars=[[52,10,0],[94,16,1.2],[58,84,2.1],[88,76,.6],[76,6,1.8],[97,48,2.6],[47,56,.3]].map(s=>'<i class="twinkle" style="left:'+s[0]+'%;top:'+s[1]+'%;animation-delay:'+s[2]+'s"></i>').join('');
-  const hero='<section class="hero" aria-label="Welcome">'+stars+'<div class="hero-grid"><div><p class="eyebrow">'+esc(lvx.name)+' · '+OFFICIAL[S.level].label+'</p><h1>'+greet+'</h1><p class="sub">'+esc(statusLine)+'</p><div class="row sp small" style="margin-bottom:6px"><span>'+(lvx.next?(S.xp-lvx.cur)+' / '+(lvx.next-lvx.cur)+' XP to next level':'Top level reached')+'</span></div><div class="progress"><i style="width:'+Math.round(lvx.prog*100)+'%"></i></div><div class="row" style="margin-top:16px"><button class="btn sun" data-act="quick">Quick 10</button>'+(S.daily[today()]?'<button class="btn ghost" data-act="nav" data-v="exam">Mock exam</button>':'<button class="btn ghost" data-act="startDaily">Daily challenge</button>')+'</div></div>'+(mascotOn()?'<div>'+coach(dc.mood,dc.text,{cls:'stack lg'})+'<div style="text-align:center;margin-top:8px"><button class="btn ghost sm" data-act="customize">Customize your carabao</button></div></div>':'')+'</div></section>';
+  const hero='<section class="hero" aria-label="Welcome">'+stars+'<div class="hero-grid"><div><p class="eyebrow">'+esc(lvx.name)+' · '+OFFICIAL[S.level].label+'</p><h1>'+greet+'</h1><p class="sub">'+esc(statusLine)+'</p><div class="row sp small" style="margin-bottom:6px"><span>'+(lvx.next?(S.xp-lvx.cur)+' / '+(lvx.next-lvx.cur)+' XP to next level':'Top level reached')+'</span></div><div class="progress"><i style="width:'+Math.round(lvx.prog*100)+'%"></i></div><div class="row" style="margin-top:16px"><button class="btn sun" data-act="quick">Quick 10</button>'+(S.daily[today()]?'<button class="btn ghost" data-act="nav" data-v="exam">Mock exam</button>':'<button class="btn ghost" data-act="startDaily">Daily challenge</button>')+'</div></div>'+(mascotOn()?'<div><div class="farm" data-tod="'+tod()+'">'+FARM+coach(dc.mood,dc.text,{cls:'stack lg'})+'</div><div style="text-align:center;margin-top:8px"><button class="btn ghost sm" data-act="customize">Customize your carabao</button></div></div>':'')+'</div></section>';
   const gp=Math.min(100,pct(tc,goal)),C=2*Math.PI*34,off=(C*(1-gp/100)).toFixed(1);
   const ring='<div class="dring" role="img" aria-label="'+tc+' of '+goal+' questions today"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="rt"/><circle cx="40" cy="40" r="34" class="rf" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off+'" transform="rotate(-90 40 40)"/></svg><b>'+gp+'%</b></div>';
   const IC={xp:'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>',st:'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',qa:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M12 17h.01"/>',ac:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',mk:'<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>',av:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
