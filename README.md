@@ -65,7 +65,7 @@ Plain HTML, CSS and JavaScript in one file. Inline SVG for the mascot, logo and 
 
 ## Credits
 
-Idea and prompt by Aio. Designed and built by Claude.
+Concept and direction by Aio. Design and development by Claude.
 
 ## Contributing
 
